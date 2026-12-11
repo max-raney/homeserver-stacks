@@ -7,6 +7,9 @@ This is the projects VM (`docker`, 10.0.0.11) on Max's Proxmox server. Setup doc
 - Docker stacks live in /opt/stacks, one folder per stack, managed by Dockge (http://10.0.0.11:5001).
 - Main disk is a WD SN810 with a permanent SMART warning; treat local data as disposable and keep anything important backed up.
 
+## Apps
+- Earmark: /opt/stacks/earmark (repo max-raney/earmark via git@github-earmark), systemd unit `earmark` (uv run earmark serve on 127.0.0.1:8888), tailnet URL https://docker.tail8cff76.ts.net:8443 (tailscale serve). Data and Spotify token in earmark/data, secrets in earmark/.env. Spotify re-login (every ~6 months): stop the unit, then run `earmark login` through an SSH tunnel to 127.0.0.1:8888 from Max's Mac.
+
 ## Rules
 - Before risky changes (upgrades, compose rewrites, migrations), snapshot this VM through the Proxmox API using ~/.config/pve.env, named pre-<task>.
 - Home Assistant only through the home-assistant MCP server. Ask before deleting automations, devices or integrations.
