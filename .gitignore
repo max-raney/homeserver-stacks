@@ -8,3 +8,7 @@
 **/data/
 **/db/
 **/backups/
+
+# app repos (each is its own git repo)
+earmark/
+ledger/
