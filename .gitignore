@@ -1,0 +1,10 @@
+# secrets: keep in Max's password manager, never in git
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+# runtime data and volumes
+**/data/
+**/db/
+**/backups/
